@@ -1,5 +1,5 @@
 import { useState, useLayoutEffect } from "react";
-import { Link, useLocation, Route, Routes } from "react-router-dom";
+import { Link, Navigate, useLocation, Route, Routes } from "react-router-dom";
 import { experience, images, skillGroups } from "./constant.jsx";
 import { motion as Motion, MotionConfig } from "framer-motion";
 import {
@@ -8,11 +8,11 @@ import {
   FaInstagram,
   FaLinkedin,
   FaPhoneAlt,
+  FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa";
 import { FaBarsStaggered, FaXmark } from "react-icons/fa6";
 import {
-  FiExternalLink,
   FiArrowUpRight,
   FiUsers,
   FiBriefcase,
@@ -45,7 +45,7 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "About", to: "/#about" },
   { label: "Services", to: "/#services" },
-  { label: "Projects", to: "/work" },
+  { label: "Projects", to: "/#projects" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -64,91 +64,6 @@ const services = [
     icon: FiServer,
     title: "Backend Development",
     text: "I build REST APIs with Node.js and Express, design MySQL and MongoDB databases, and connect your app to third-party services.",
-  },
-];
-
-const projects = [
-  {
-    title: "Eight Aim - All-in-One Business Platform",
-    type: "Billing, HRM, CRM, Ecommerce",
-    description:
-      "A complete full-stack Web, Mobile, and Backend platform built independently with billing, HR management, CRM, and eCommerce modules.",
-    tags: ["React.js", "React Native", "Node.js", "MySQL"],
-    links: [{ label: "Project Details", href: "#" }],
-    gradient: "project-sky",
-  },
-  {
-    title: "Smart Mobiles - Service Centre Management",
-    type: "Service Management System",
-    description:
-      "Full-stack billing and service management system for mobile service centres with service workflows, tracking, APIs, and frontend integration.",
-    tags: ["Full Stack", "Billing", "REST API", "MySQL"],
-    links: [{ label: "Project Details", href: "#" }],
-    gradient: "project-aqua",
-  },
-  {
-    title: "Sanjog & WingMAWO - Matchmaking Apps",
-    type: "Matchmaking Platform",
-    description:
-      "React Native matchmaking apps with authentication, profile management, real-time interactions, subscriptions, FCM, Google Maps, and payments.",
-    tags: ["React Native", "Redux Toolkit", "Firebase", "Payments"],
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.sanjog.app&hl=en_IN",
-      },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/in/app/sanjog-bound-by-destiny/id6529522362",
-      },
-    ],
-    gradient: "project-lagoon",
-  },
-  {
-    title: "Zinger ERP Application - Jewellery Billing Software",
-    type: "Jewellery ERP",
-    description:
-      "Mobile frontend for jewellery ERP with billing, sales, customer management, eCommerce, Digi Gold, savings scheme, and business modules.",
-    tags: ["React Native", "ERP", "API Integration", "Finance UI"],
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.eswar.puthiragoundanpalayam&hl=en_IN",
-      },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/in/app/eswar-jewellers/id6458532718",
-      },
-    ],
-    gradient: "project-lagoon",
-  },
-  {
-    title: "Jewelry Marketplace Application",
-    type: "Buying and Selling Platform",
-    description:
-      "React Native jewellery marketplace where users can buy new products and sell old jewellery, with customer and management interfaces.",
-    tags: ["React Native", "Marketplace", "Orders", "Dashboard"],
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.ri.app.jewelre&hl=en_IN",
-      },
-    ],
-    gradient: "project-aqua",
-  },
-  {
-    title: "En-Project - HRMS / Project Management System",
-    type: "HRMS and PMS",
-    description:
-      "Mobile frontend for employee management, task tracking, bug reporting, timesheets, project workflows, and REST API data flow.",
-    tags: ["React Native", "HRMS", "Tasks", "Timesheets"],
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/search?q=enProject&c=apps",
-      },
-    ],
-    gradient: "project-sky",
   },
 ];
 
@@ -195,7 +110,7 @@ function App() {
         <main key={pathname}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/work" element={<WorkPage />} />
+            <Route path="/work" element={<Navigate replace to="/#projects" />} />
             <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </main>
@@ -250,7 +165,11 @@ function Header() {
     <header
       className="site-header"
       onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          closeMenu();
       }}
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
@@ -301,8 +220,6 @@ function Header() {
       <Link className="header-cta" to="/contact">
         Hire Me <FaArrowRight aria-hidden="true" />
       </Link>
-
-
     </header>
   );
 }
@@ -356,7 +273,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <Link className="btn primary" to="/work">
+          <Link className="btn primary" to="/#projects">
             View Work <FaArrowRight />
           </Link>
           <Link className="btn ghost" to="/contact">
@@ -650,88 +567,23 @@ function Services() {
 
 function FeaturedWork() {
   return (
-    <section data-nav="/work" className="work-section section-pad">
+    <section id="projects" data-nav="/#projects" className="work-section section-pad">
       <div className="section-heading horizontal">
         <div>
-          <p className="eyebrow">Projects</p>
+          <p className="eyebrow">Real time Projects</p>
           <h2>
             Projects I’ve <span>worked on</span>
           </h2>
         </div>
-        <Link className="text-link" to="/work">
-          See all work <FaArrowRight />
-        </Link>
       </div>
       <GlassCards items={featuredProjects} featured />
     </section>
   );
 }
 
-function WorkPage() {
-  return (
-    <section className="page-section section-pad">
-      <div className="section-heading">
-        <p className="eyebrow">Real Time Projects</p>
-        <h1>Projects across business platforms, mobile apps, ERP, and HRMS.</h1>
-      </div>
-      <ProjectGrid />
-    </section>
-  );
-}
-
-function ProjectGrid() {
-  return (
-    <div className="project-grid">
-      {projects.map((project, index) => (
-        <Motion.article
-          className="project-card"
-          key={project.title}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.08 }}
-          viewport={{ once: true, amount: 0.25 }}
-        >
-          <div className={`project-art ${project.gradient}`}>
-            <CardWaves />
-            <div className="mini-phone">
-              <span></span>
-              <strong>{project.type}</strong>
-              <em></em>
-              <em></em>
-            </div>
-          </div>
-          <div className="project-body">
-            <p>{project.type}</p>
-            <h3>{project.title}</h3>
-            <span>{project.description}</span>
-            <div className="tag-row">
-              {project.tags.map((tag) => (
-                <small key={tag}>{tag}</small>
-              ))}
-            </div>
-            <div className="project-links">
-              {project.links.map((link) => (
-                <a
-                  href={link.href}
-                  key={link.label}
-                  target={link.href === "#" ? undefined : "_blank"}
-                  rel={link.href === "#" ? undefined : "noreferrer"}
-                >
-                  {link.label} <FiExternalLink />
-                </a>
-              ))}
-            </div>
-          </div>
-        </Motion.article>
-      ))}
-    </div>
-  );
-}
-
 function ContactBanner() {
   return (
     <section
-      data-nav="/contact"
       className="contact-banner"
       aria-labelledby="contact-invitation"
     >
@@ -748,12 +600,29 @@ function ContactBanner() {
   );
 }
 
+const contactEmail = "ravindrakumar3156@gmail.com";
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}`;
+
+function openContactDraft(event) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const name = data.get("name").trim();
+  const email = data.get("email").trim();
+  const body = encodeURIComponent(`${data.get("message").trim()}\n\n${name}\n${email}`);
+  const url = event.nativeEvent.submitter?.value === "whatsapp"
+    ? `https://wa.me/916380011768?text=${body}`
+    : `${gmailCompose}&su=${encodeURIComponent("Project inquiry from " + name)}&body=${body}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 function ContactPage() {
   return (
     <section className="contact-page section-pad">
       <div className="section-heading">
         <p className="eyebrow">Contact</p>
-        <h1>Let’s talk about <span>your project.</span></h1>
+        <h1>
+          Let’s talk about <span>your project.</span>
+        </h1>
       </div>
       <div className="contact-grid">
         <div className="contact-info">
@@ -765,13 +634,17 @@ function ContactPage() {
               <p>Full Stack Developer</p>
             </div>
           </div>
-          <a href="tel:+918940547520">
+          <a href="tel:+916380011768">
             <FaPhoneAlt aria-hidden="true" />
-            <span><small>Phone</small>+91 8940547520</span>
+            <span>
+              <small>Phone</small>+91 6380011768
+            </span>
           </a>
-          <a href="mailto:ravindrakumar3156@gmail.com">
+          <a href={gmailCompose} target="_blank" rel="noreferrer">
             <FiMail aria-hidden="true" />
-            <span><small>Email</small>ravindrakumar3156@gmail.com</span>
+            <span>
+              <small>Email</small>{contactEmail}
+            </span>
           </a>
           <div className="social-row">
             <a
@@ -810,28 +683,48 @@ function ContactPage() {
         </div>
         <form
           className="contact-form"
-          action="mailto:ravindrakumar3156@gmail.com"
-          method="post"
-          encType="text/plain"
+          onSubmit={openContactDraft}
         >
           <CardWaves />
           <h2>Write a message</h2>
           <div className="contact-fields">
-            <label>Name
-              <input name="name" autoComplete="name" placeholder="Your name" required />
+            <label>
+              Name
+              <input
+                name="name"
+                autoComplete="name"
+                placeholder="Your name"
+                required
+              />
             </label>
-            <label>Email
-              <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required />
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
             </label>
           </div>
-          <label>Message
-            <textarea name="message" rows="4" placeholder="What would you like to build?" required />
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="What would you like to build?"
+              required
+            />
           </label>
           <div className="contact-submit">
-            <button className="btn contact-action" type="submit">
-              Open email draft <FiArrowUpRight aria-hidden="true" />
+            <button className="btn contact-action" type="submit" value="whatsapp">
+              <FaWhatsapp aria-hidden="true" /> WhatsApp
             </button>
-            <small>Review and send in your email app.</small>
+            <button className="btn contact-action" type="submit" value="email">
+              <FiMail aria-hidden="true" /> Email
+            </button>
+            <small>Review your message and press Send in WhatsApp or Gmail.</small>
           </div>
         </form>
       </div>

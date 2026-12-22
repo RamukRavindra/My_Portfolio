@@ -882,6 +882,12 @@ h3 {
   color: var(--ink);
 }
 
+.contact-submit .btn { flex: 1 1 140px; }
+.contact-submit .btn[value="whatsapp"] {
+  background: linear-gradient(115deg, #08774e, #00665d);
+  color: white;
+}
+
 .contact-form input,
 .contact-form textarea {
   width: 100%;
