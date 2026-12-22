@@ -1,0 +1,80 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/space-grotesk/index.css";
+
+:root {
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  font-family: "DM Sans Variable", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  color-scheme: light;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 95% 85%, var(--lowerRight), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, var(--lowerLeft), transparent 40%),
+    radial-gradient(ellipse at 85% 10%, var(--upperRight), transparent 45%),
+    linear-gradient(180deg, var(--canvas), var(--ice) 50%, var(--sky));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(.hero-section))::before {
+    animation: breeze 20s ease-in-out infinite alternate;
+    transform-origin: 70% 60%;
+  }
+}
+
+@keyframes breeze {
+  to { transform: scale(1.09); }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--text);
+  background: var(--cyan);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
